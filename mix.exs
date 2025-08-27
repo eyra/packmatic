@@ -5,7 +5,7 @@ defmodule Packmatic.MixProject do
     [
       app: :packmatic,
       version: "1.2.0",
-      elixir: "~> 1.15.7",
+      elixir: "~> 1.15",
       elixirc_paths: elixirc_paths(Mix.env()),
       start_permanent: Mix.env() == :prod,
       package: package(),
@@ -36,7 +36,7 @@ defmodule Packmatic.MixProject do
   defp deps(:dev) do
     [
       {:dialyxir, "~> 1.1.0", only: :dev, runtime: false},
-      {:ex_doc, "~> 0.24.2", only: :dev, runtime: false}
+      {:ex_doc, "~> 0.24", only: :dev, runtime: false}
     ]
   end
 
@@ -47,13 +47,15 @@ defmodule Packmatic.MixProject do
       {:mox, "~> 1.0.0", only: :test},
       {:teamcity_formatter, github: "prook/teamcity_formatter", only: :test, runtime: false},
       {:timex, "~> 3.7.5", only: :test},
-      {:stream_data, "~> 0.5.0", only: :test}
+      {:stream_data, "~> 0.5.0", only: :test},
+      {:plug_cowboy, "~> 2.0", only: :test},
+      {:plug, "~> 1.7", only: :test}
     ]
   end
 
   defp deps(:prod) do
     [
-      {:httpoison, "~> 2.2.1"}
+      {:httpoison, "~> 2.2.3"}
     ]
   end
 
